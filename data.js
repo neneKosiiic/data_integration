@@ -133,7 +133,7 @@ function processCompanyB(data) {
       continue;
     }
 
-    const totalSalary = parseSalaryString(employee.plat);
+    const totalSalary = editSalaryCurrency(employee.plat);
     const isActive = employee.detaily.uvazek === "HPP";
 
     allEmployees.push({
@@ -154,3 +154,40 @@ const exchangeRates = {
   EUR: 25,
   CZK: 1
 }; //declaring exchange rates 
+
+function processCompanyC(data) {
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i];
+
+    if (
+      !employee.profile ||
+      !employee.profile.personal_data ||
+      !employee.finance
+    ) {
+      console.error("Invalid employee in Company C", employee);
+      continue;
+    }
+
+    const fullName = employee.profile.personal_data.full_name;
+    const amount = employee.finance.amount;
+    const currency = employee.finance.currency;
+
+    const totalSalary = amount * exchangeRates[currency];
+
+    allEmployees.push({
+      id: uniqueId,
+      fullName: fullName,
+      totalSalary: totalSalary,
+      company: "Firma C",
+      isActive: true
+    });
+
+    console.log("Processed Company C:", fullName);
+    uniqueId++;
+  }
+}
+
+
+processCompanyA(data.bomboloExecutive);
+processCompanyB(data.norwayLegion);
+processCompanyC(data.apolloDiscounted);

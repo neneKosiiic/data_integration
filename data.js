@@ -82,3 +82,45 @@ const data ={
   ]
 }
 
+const allEmployees = []; //pole pro zaznamy o vsech objektech(zamestnancich)
+let uniqueId = 1;
+
+function processCompanyA(data) {
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i];
+
+    if (!employee.name || !employee.salary) {
+      console.error("Invalid employee in Company A", employee);
+      continue;
+    }
+
+const fullName = employee.name.first + " " + employee.name.last;
+const totalSalary = employee.salary.fix + employee.salary.bonus;
+const isActive = employee.status == "ACTIVE"; //deklarovani promennych s pozadovanym info o zamestnancich
+
+allEmployees.push({
+      id: uniqueId,
+      fullName: fullName,
+      totalSalary: totalSalary,
+      company: "Firma A",
+      isActive: isActive
+    }); //pridani dane instance do seznamu
+
+console.log("Processed Company A:", fullName);
+    uniqueId++;
+}
+}
+
+function editSalaryCurrency(salaryString) {
+  let numberString = ""; // odstraneni mezer atd
+
+  for (let i = 0; i < salaryString.length; i++) {
+    const char = salaryString[i];
+    if (char >= "0" && char <= "9") {
+      numberString += char;
+    }
+  }
+
+  return Number(numberString);
+}
+

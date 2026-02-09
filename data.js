@@ -102,7 +102,7 @@ allEmployees.push({
       id: uniqueId,
       fullName: fullName,
       totalSalary: totalSalary,
-      company: "Firma A",
+      company: "bomboloExecutive",
       isActive: isActive
     }); //pridani dane instance do seznamu
 
@@ -140,7 +140,7 @@ function processCompanyB(data) {
       id: uniqueId,
       fullName: employee.jmeno,
       totalSalary: totalSalary,
-      company: "Firma B",
+      company: "norwayLegion",
       isActive: isActive
     });
 
@@ -178,7 +178,7 @@ function processCompanyC(data) {
       id: uniqueId,
       fullName: fullName,
       totalSalary: totalSalary,
-      company: "Firma C",
+      company: "apolloDiscounted",
       isActive: true
     });
 
@@ -191,3 +191,9 @@ function processCompanyC(data) {
 processCompanyA(data.bomboloExecutive);
 processCompanyB(data.norwayLegion);
 processCompanyC(data.apolloDiscounted);
+
+console.log("test");
+if (allEmployees.length > 0) console.log("Count OK");
+else console.error("Count FAIL");
+
+console.log(allEmployees[0]);

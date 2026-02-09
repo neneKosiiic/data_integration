@@ -99,7 +99,7 @@ const companyAEmployees = data.bomboloExecutive
       id: uniqueId++,
       fullName: `${emp.name.first} ${emp.name.last}`,
       totalSalary: emp.salary.fix + emp.salary.bonus,
-      company: "Firma A",
+      company: "bomboloExecutive",
       isActive: emp.status === "ACTIVE"
     };
   });
@@ -117,11 +117,28 @@ const companyBEmployees = data.norwayLegion
       id: uniqueId++,
       fullName: emp.jmeno,
       totalSalary: salary,
-      company: "Firma B",
+      company: "norwayLegion",
       isActive: emp.detaily.uvazek === "HPP"
     };
   });
 
   companyBEmployees.forEach(emp =>
   console.log("Processed Company B:", emp.fullName)
+);
+
+const companyCEmployees = data.apolloDiscounted
+  .filter(emp => emp.profile?.personal_data && emp.finance) //pokud existuje profil, vrati personal_data
+  .map(emp => {
+    const { full_name } = emp.profile.personal_data;
+    const { amount, currency } = emp.finance;
+
+    return {
+      id: uniqueId++,
+      fullName: full_name,
+      totalSalary: amount * exchangeRates[currency],
+      company: "apolloDiscounted",
+      isActive: true
+    };
+  });companyCEmployees.forEach(emp =>
+  console.log("Processed Company C:", emp.fullName)
 );

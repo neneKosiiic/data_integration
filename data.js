@@ -148,3 +148,9 @@ function processCompanyB(data) {
     uniqueId++;
   }
 }
+
+const exchangeRates = {
+  USD: 23,
+  EUR: 25,
+  CZK: 1
+}; //declaring exchange rates 

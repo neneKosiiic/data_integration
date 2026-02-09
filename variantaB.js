@@ -142,3 +142,15 @@ const companyCEmployees = data.apolloDiscounted
   });companyCEmployees.forEach(emp =>
   console.log("Processed Company C:", emp.fullName)
 );
+
+
+const allEmployees = [
+  ...companyAEmployees,
+  ...companyBEmployees,
+  ...companyCEmployees
+];console.log("test");
+
+if (allEmployees.length > 0) console.log("Count OK");
+else console.error("Count FAIL");
+
+console.log(allEmployees[0]);

@@ -124,3 +124,27 @@ function editSalaryCurrency(salaryString) {
   return Number(numberString);
 }
 
+function processCompanyB(data) {
+  for (let i = 0; i < data.length; i++) {
+    const employee = data[i];
+
+    if (!employee.jmeno || !employee.plat) {
+      console.error("Invalid employee in Company B", employee);
+      continue;
+    }
+
+    const totalSalary = parseSalaryString(employee.plat);
+    const isActive = employee.detaily.uvazek === "HPP";
+
+    allEmployees.push({
+      id: uniqueId,
+      fullName: employee.jmeno,
+      totalSalary: totalSalary,
+      company: "Firma B",
+      isActive: isActive
+    });
+
+    console.log("Processed Company B:", employee.jmeno);
+    uniqueId++;
+  }
+}

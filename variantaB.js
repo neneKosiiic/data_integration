@@ -107,3 +107,21 @@ const companyAEmployees = data.bomboloExecutive
   companyAEmployees.forEach(emp =>
   console.log("Processed Company A:", emp.fullName)
 );
+
+const companyBEmployees = data.norwayLegion
+  .filter(emp => emp.jmeno && emp.plat) //existujici zaznamy
+  .map(emp => {
+    const salary = Number(emp.plat.replace(/\D/g, "")); //vytahne cisla (regex umime z programka)
+
+    return {
+      id: uniqueId++,
+      fullName: emp.jmeno,
+      totalSalary: salary,
+      company: "Firma B",
+      isActive: emp.detaily.uvazek === "HPP"
+    };
+  });
+
+  companyBEmployees.forEach(emp =>
+  console.log("Processed Company B:", emp.fullName)
+);

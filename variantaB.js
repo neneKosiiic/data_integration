@@ -89,3 +89,21 @@ const exchangeRates = {
 };
 
 let uniqueId = 1;
+
+const companyAEmployees = data.bomboloExecutive
+  .filter(emp => {
+    return emp.name && emp.salary; //vrati employees kde name a salary existuji
+  })
+  .map(emp => { //vytvori novy list identicky, puvodni zachovan 
+    return {
+      id: uniqueId++,
+      fullName: `${emp.name.first} ${emp.name.last}`,
+      totalSalary: emp.salary.fix + emp.salary.bonus,
+      company: "Firma A",
+      isActive: emp.status === "ACTIVE"
+    };
+  });
+
+  companyAEmployees.forEach(emp =>
+  console.log("Processed Company A:", emp.fullName)
+);

@@ -92,9 +92,9 @@ let uniqueId = 1;
 
 const companyAEmployees = data.bomboloExecutive
   .filter(emp => {
-    return emp.name && emp.salary; //vrati employees kde name a salary existuji
+    return emp.name && emp.salary; //returns employees where name and salary is not null
   })
-  .map(emp => { //vytvori novy list identicky, puvodni zachovan 
+  .map(emp => { //creates an identical copy of list, without changing the original
     return {
       id: uniqueId++,
       fullName: `${emp.name.first} ${emp.name.last}`,
@@ -109,9 +109,9 @@ const companyAEmployees = data.bomboloExecutive
 );
 
 const companyBEmployees = data.norwayLegion
-  .filter(emp => emp.jmeno && emp.plat) //existujici zaznamy
+  .filter(emp => emp.jmeno && emp.plat) //existing records
   .map(emp => {
-    const salary = Number(emp.plat.replace(/\D/g, "")); //vytahne cisla (regex umime z programka)
+    const salary = Number(emp.plat.replace(/\D/g, "")); //pulls out only the numbers
 
     return {
       id: uniqueId++,
@@ -127,7 +127,7 @@ const companyBEmployees = data.norwayLegion
 );
 
 const companyCEmployees = data.apolloDiscounted
-  .filter(emp => emp.profile?.personal_data && emp.finance) //pokud existuje profil, vrati personal_data
+  .filter(emp => emp.profile?.personal_data && emp.finance) //if profile exists, returns personal_data
   .map(emp => {
     const { full_name } = emp.profile.personal_data;
     const { amount, currency } = emp.finance;

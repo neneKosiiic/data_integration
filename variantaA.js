@@ -82,7 +82,7 @@ const data ={
   ]
 }
 
-const allEmployees = []; //pole pro zaznamy o vsech objektech(zamestnancich)
+const allEmployees = []; //list with records about all objects(employees)
 let uniqueId = 1;
 
 function processCompanyA(data) {
@@ -96,7 +96,7 @@ function processCompanyA(data) {
 
 const fullName = employee.name.first + " " + employee.name.last;
 const totalSalary = employee.salary.fix + employee.salary.bonus;
-const isActive = employee.status == "ACTIVE"; //deklarovani promennych s pozadovanym info o zamestnancich
+const isActive = employee.status == "ACTIVE"; //declaring variables with requested data about employees
 
 allEmployees.push({
       id: uniqueId,
@@ -104,7 +104,7 @@ allEmployees.push({
       totalSalary: totalSalary,
       company: "bomboloExecutive",
       isActive: isActive
-    }); //pridani dane instance do seznamu
+    }); //adding object instance to list
 
 console.log("Processed Company A:", fullName);
     uniqueId++;
@@ -112,7 +112,7 @@ console.log("Processed Company A:", fullName);
 }
 
 function editSalaryCurrency(salaryString) {
-  let numberString = ""; // odstraneni mezer atd
+  let numberString = ""; // removing spaces and other unwanted characters
 
   for (let i = 0; i < salaryString.length; i++) {
     const char = salaryString[i];
